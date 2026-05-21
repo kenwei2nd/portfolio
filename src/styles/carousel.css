@@ -1,0 +1,309 @@
+/* ---------- 3D Carousel (drag-driven) ---------- */
+
+.carousel-stage {
+  --n: 8;
+  --r: clamp(18rem, 32vw, 34rem);
+  --card-w: clamp(15rem, 24vw, 26rem);
+  --card-h: calc(var(--card-w) * 0.62); /* landscape ~16:10 */
+
+  position: relative;
+  height: calc(var(--card-h) + 18rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1600px;
+  perspective-origin: 50% 55%;
+  isolation: isolate;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.carousel-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 48%, rgba(11, 11, 11, 0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 12% at 50% 88%, rgba(11, 11, 11, 0.25) 0%, transparent 70%);
+}
+
+.carousel-3d {
+  position: relative;
+  width: var(--card-w);
+  height: var(--card-h);
+  transform-style: preserve-3d;
+  will-change: transform;
+  /* JS drives rotateY each frame; no CSS animation here. */
+}
+
+.carousel-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  transform-origin: center center;
+  transform:
+    rotateY(calc((var(--i) / var(--n)) * 360deg))
+    translateZ(var(--r));
+  color: inherit;
+  text-decoration: none;
+  will-change: transform, filter;
+  backface-visibility: hidden;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 0 0 1px rgba(11, 11, 11, 0.08);
+}
+
+/* Inner element owns the rounded clip so the parent can carry an outer glow */
+.carousel-card-inner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.carousel-card-poster {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.carousel-card-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.carousel-card-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 45%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0) 30%);
+  pointer-events: none;
+}
+
+.carousel-card-meta {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1rem 1.1rem 1.1rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #f5f4ef;
+}
+.carousel-card-title {
+  font-size: clamp(0.95rem, 1.05vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.carousel-card-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  opacity: 0.6;
+}
+
+.carousel-card-tag {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(245, 244, 239, 0.92);
+  color: #0b0b0b;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  backdrop-filter: blur(6px);
+}
+.carousel-card-tag::before {
+  content: '';
+  width: 0.32rem;
+  height: 0.32rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.carousel-card-live {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: rgba(245, 244, 239, 0.95);
+}
+.carousel-card-live-dot {
+  position: relative;
+  display: inline-flex;
+  width: 0.5rem;
+  height: 0.5rem;
+}
+.carousel-card-live-dot::before,
+.carousel-card-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+}
+.carousel-card-live-dot::before { background: #f5f4ef; }
+.carousel-card-live-dot::after {
+  background: rgba(245, 244, 239, 0.75);
+  animation: live-ping 1.9s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* ---------- Edge glow on motion / 3D cards ---------- */
+/* Soft warm-white halo + barely-there pulse, kept restrained so it reads
+   as "alive" rather than decorated. */
+.carousel-card.is-motion {
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 0 0 1px rgba(245, 244, 239, 0.18),
+    0 0 22px 1px rgba(245, 244, 239, 0.18),
+    0 0 60px 8px rgba(245, 244, 239, 0.10);
+  animation: motion-edge-glow 6s ease-in-out infinite alternate;
+}
+
+@keyframes motion-edge-glow {
+  from {
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.28),
+      0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 0 0 1px rgba(245, 244, 239, 0.14),
+      0 0 18px 1px rgba(245, 244, 239, 0.14),
+      0 0 48px 6px rgba(245, 244, 239, 0.08);
+  }
+  to {
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.28),
+      0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 0 0 1px rgba(245, 244, 239, 0.24),
+      0 0 30px 3px rgba(245, 244, 239, 0.26),
+      0 0 80px 14px rgba(245, 244, 239, 0.14);
+  }
+}
+
+.carousel-floor {
+  position: absolute;
+  left: 50%;
+  bottom: 4.5rem;
+  transform: translateX(-50%);
+  width: min(80%, 60rem);
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(11, 11, 11, 0.18),
+    transparent
+  );
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-card.is-motion { animation: none; }
+  .carousel-card-live-dot::after { animation: none; }
+}
+
+@media (max-width: 767px) {
+  .carousel-stage {
+    --r: 11rem;
+    --card-w: 12rem;
+  }
+}
+
+/* ---------- Front-card info + Explore CTA ---------- */
+@keyframes front-info-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.front-info {
+  animation: front-info-in 0.45s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+.explore-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.5rem 0.45rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid #0b0b0b;
+  background: transparent;
+  color: #0b0b0b;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  overflow: hidden;
+  transition: color 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.explore-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #0b0b0b;
+  transform: translateX(-101%);
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.explore-btn:hover,
+.explore-btn:focus-visible {
+  color: #f5f4ef;
+}
+.explore-btn:hover::before,
+.explore-btn:focus-visible::before {
+  transform: translateX(0);
+}
+
+.explore-btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 999px;
+  border: 1px solid #0b0b0b;
+  color: #0b0b0b;
+  background: transparent;
+  transform: rotate(-45deg);
+  transition:
+    transform 0.55s cubic-bezier(0.65, 0, 0.35, 1),
+    background-color 0.55s cubic-bezier(0.65, 0, 0.35, 1),
+    color 0.55s cubic-bezier(0.65, 0, 0.35, 1),
+    border-color 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.explore-btn:hover .explore-btn-arrow,
+.explore-btn:focus-visible .explore-btn-arrow {
+  transform: rotate(0deg);
+  background: #f5f4ef;
+  color: #0b0b0b;
+  border-color: transparent;
+}
+
+.explore-btn:active {
+  transform: scale(0.98);
+}
+
+.explore-btn:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 3px rgba(11, 11, 11, 0.18);
+}
