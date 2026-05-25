@@ -221,8 +221,13 @@
 
 @media (max-width: 767px) {
   .carousel-stage {
-    --r: 11rem;
-    --card-w: 12rem;
+    --r: 14rem;
+    --card-w: 10rem;
+    height: calc(var(--card-h) + 9rem);
+    perspective: 900px;
+  }
+  .carousel-floor {
+    bottom: 1.5rem;
   }
 }
 

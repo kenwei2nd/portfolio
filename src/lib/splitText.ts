@@ -9,6 +9,8 @@ export type SplitOptions = {
   chars?: boolean;
   /** Wrap each whitespace-separated word in a non-breaking span. */
   words?: boolean;
+  /** Allow line breaks inside a word — chars wrap to fit their container. */
+  wrap?: boolean;
 };
 
 export type SplitResult = {
@@ -40,8 +42,10 @@ export function splitText(el: HTMLElement, opts: SplitOptions = { chars: true })
 
     const wordEl = document.createElement('span');
     wordEl.className = 'word';
-    wordEl.style.display = 'inline-block';
-    wordEl.style.whiteSpace = 'nowrap';
+    if (!opts.wrap) {
+      wordEl.style.display = 'inline-block';
+      wordEl.style.whiteSpace = 'nowrap';
+    }
 
     for (const ch of Array.from(token)) {
       if (opts.chars) {

@@ -165,7 +165,9 @@ export function WorkGallery() {
           </span>
         </div>
         <span data-op className="text-[0.75rem] uppercase tracking-[0.2em] opacity-50">
-          Drag to rotate &nbsp;·&nbsp; Use the button below to open
+          <span className="hidden sm:inline">Drag</span>
+          <span className="sm:hidden">Swipe</span>
+          &nbsp;to rotate &nbsp;·&nbsp; Use the button below to open
         </span>
       </div>
 

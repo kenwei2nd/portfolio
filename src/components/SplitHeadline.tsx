@@ -9,19 +9,21 @@ type Props = {
   delay?: number;
   /** Trigger when this flips true the first time. */
   play: boolean;
+  /** Let characters break across lines when their container can't hold the word. */
+  wrap?: boolean;
 };
 
-export function SplitHeadline({ text, className, delay = 0, play }: Props) {
+export function SplitHeadline({ text, className, delay = 0, play, wrap = false }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
   const playedRef = useRef(false);
 
   useIsomorphicLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const result = splitText(el, { chars: true });
+    const result = splitText(el, { chars: true, wrap });
     gsap.set(result.chars, { yPercent: 110 });
     return () => result.revert();
-  }, [text]);
+  }, [text, wrap]);
 
   useIsomorphicLayoutEffect(() => {
     const el = ref.current;
