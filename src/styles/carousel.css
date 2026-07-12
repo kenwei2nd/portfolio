@@ -4,8 +4,11 @@
   /* Fallback only — the component sets --n to works.length at runtime so the
      CSS card positions always match the JS facing/brightness math. */
   --n: 11;
-  --r: clamp(18rem, 32vw, 34rem);
-  --card-w: clamp(15rem, 24vw, 26rem);
+  /* Radius scaled up for 11 cards so neighbours don't overlap; card width
+     trimmed slightly and perspective eased so the front card doesn't balloon
+     as the ring grows. */
+  --r: clamp(22rem, 40vw, 44rem);
+  --card-w: clamp(14rem, 22vw, 24rem);
   --card-h: calc(var(--card-w) * 0.62); /* landscape ~16:10 */
 
   position: relative;
@@ -13,7 +16,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  perspective: 1600px;
+  perspective: 1900px;
   perspective-origin: 50% 55%;
   isolation: isolate;
   touch-action: pan-y;
@@ -223,10 +226,10 @@
 
 @media (max-width: 767px) {
   .carousel-stage {
-    --r: 14rem;
+    --r: 17rem;
     --card-w: 10rem;
     height: calc(var(--card-h) + 9rem);
-    perspective: 900px;
+    perspective: 1100px;
   }
   .carousel-floor {
     bottom: 1.5rem;
