@@ -25,14 +25,21 @@ const sites = [
   { slug: 'threejs-01',  url: 'https://3-js-demo-site-1.vercel.app/' },
   { slug: 'threejs-02',  url: 'https://3-js-demo-site-2.vercel.app/' },
   { slug: 'threejs-03',  url: 'https://3-js-demo-site-3.vercel.app/' },
+  { slug: 'apex-os',     url: 'https://apex-os-pied-mu.vercel.app/' },
+  { slug: 'stillpoint',  url: 'https://wellness-site-steel.vercel.app/' },
+  { slug: 'phantom',     url: 'https://phantom-gallery-ten.vercel.app/' },
 ];
+
+// Optionally capture only a subset: `SLUGS=apex-os,phantom npm run capture`
+const only = process.env.SLUGS?.split(',').map((s) => s.trim()).filter(Boolean);
+const targets = only ? sites.filter((s) => only.includes(s.slug)) : sites;
 
 const CAPTURE_MS = 5000;
 const VIEWPORT = { width: 1280, height: 800 };
 
 const browser = await chromium.launch();
 
-for (const { slug, url } of sites) {
+for (const { slug, url } of targets) {
   const target = join(outDir, `${slug}.webm`);
   process.stdout.write(`▸ ${slug.padEnd(12)} ${url} … `);
 
