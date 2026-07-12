@@ -179,7 +179,7 @@ export function WorkGallery() {
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onClick={onStageClick}
-        style={{ cursor: 'grab' }}
+        style={{ cursor: 'grab', '--n': works.length } as CSSProperties}
         role="region"
         aria-label="Selected work carousel"
       >

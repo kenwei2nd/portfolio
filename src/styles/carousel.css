@@ -1,7 +1,9 @@
 /* ---------- 3D Carousel (drag-driven) ---------- */
 
 .carousel-stage {
-  --n: 8;
+  /* Fallback only — the component sets --n to works.length at runtime so the
+     CSS card positions always match the JS facing/brightness math. */
+  --n: 11;
   --r: clamp(18rem, 32vw, 34rem);
   --card-w: clamp(15rem, 24vw, 26rem);
   --card-h: calc(var(--card-w) * 0.62); /* landscape ~16:10 */
