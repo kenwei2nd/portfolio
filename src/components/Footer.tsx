@@ -11,7 +11,7 @@ export function Footer() {
             </div>
             <a
               data-op-y
-              href={site.socials.find((s) => s.label === 'Email')?.href ?? '#'}
+              href={`mailto:${site.email}`}
               className="mt-6 block text-[clamp(2.4rem,8vw,7rem)] font-semibold uppercase leading-[0.95] tracking-tightest hover:underline"
             >
               Say hello
@@ -19,7 +19,13 @@ export function Footer() {
           </div>
           <div className="flex flex-col gap-3 text-[0.85rem] uppercase tracking-wider md:col-span-5 md:items-end">
             {site.socials.map((s) => (
-              <a key={s.label} href={s.href} className="link-w hover:underline">
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-w hover:underline"
+              >
                 <span className="dot-link" />
                 {s.label}
               </a>

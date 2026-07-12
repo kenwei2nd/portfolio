@@ -4,9 +4,9 @@ export const site = {
   tagline:
     'An independent design practice based on the web. Building identity systems, motion, and digital products for the curious.',
   subline: 'BRAND. WEB. MOTION. 3D.',
+  email: 'kenwei.enable@gmail.com',
+  // Right-side / menu contact links. WhatsApp click-to-chat for +60 19 9600 619.
   socials: [
-    { label: 'Instagram', href: '#' },
-    { label: 'LinkedIn', href: '#' },
-    { label: 'Email', href: 'mailto:hello@example.com' },
+    { label: '+60 19 9600 619', href: 'https://wa.me/60199600619' },
   ],
 };

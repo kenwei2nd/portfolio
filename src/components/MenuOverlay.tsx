@@ -84,7 +84,13 @@ export function MenuOverlay({ open, onClose }: Props) {
       <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-6 md:px-10 md:py-8 text-[0.85rem] uppercase tracking-wider">
         <div className="flex gap-6">
           {site.socials.map((s) => (
-            <a key={s.label} href={s.href} className="hover:underline">
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline"
+            >
               {s.label}
             </a>
           ))}
