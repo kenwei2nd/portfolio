@@ -34,7 +34,7 @@ export function Footer() {
         </div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-paper/15 px-6 py-6 text-[0.75rem] uppercase tracking-wider opacity-60 md:px-10">
-        <span>© {new Date().getFullYear()} {site.brand}</span>
+        <span>© {new Date().getFullYear()} {site.legalName}</span>
         <span>All rights reserved</span>
       </div>
     </footer>

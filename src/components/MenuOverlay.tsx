@@ -95,7 +95,7 @@ export function MenuOverlay({ open, onClose }: Props) {
             </a>
           ))}
         </div>
-        <div className="opacity-60">© {new Date().getFullYear()} {site.brand}</div>
+        <div className="opacity-60">© {new Date().getFullYear()} {site.legalName}</div>
       </div>
     </div>
   );
